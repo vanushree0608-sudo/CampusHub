@@ -2,11 +2,12 @@
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-    host: process.env.MYSQLHOST || process.env.DB_HOST || "localhost",
-    user: process.env.MYSQLUSER || process.env.DB_USER || "root",
-    password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || "",
-    database: process.env.MYSQLDATABASE || process.env.DB_NAME || "campushub",
-    port: Number(process.env.MYSQLPORT || process.env.DB_PORT) || 3306
+    host: process.env.TIDB_HOST || process.env.MYSQLHOST || "localhost",
+    user: process.env.TIDB_USER || process.env.MYSQLUSER || "root",
+    password: process.env.TIDB_PASSWORD || process.env.MYSQLPASSWORD || "",
+    database: process.env.TIDB_DATABASE || process.env.MYSQLDATABASE || "campushub",
+    port: Number(process.env.TIDB_PORT || process.env.MYSQLPORT) || 4000,
+    ssl: process.env.TIDB_HOST ? { minVersion: "TLSv1.2" } : undefined
 });
 
 db.connect((err) => {
