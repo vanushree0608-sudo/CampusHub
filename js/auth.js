@@ -190,7 +190,7 @@ if (signupForm) {
 
         try {
             const response = await fetch(
-                "https://campushub-production-69eb.up.railway.app/api/auth/register",
+                "/api/auth/register",
                 {
                     method: "POST",
                     credentials: "include",
@@ -278,7 +278,7 @@ if (loginForm) {
 
         try {
             const response = await fetch(
-                "https://campushub-production-69eb.up.railway.app/api/auth/login",
+                "/api/auth/login",
                 {
                     method: "POST",
                     credentials: "include",
