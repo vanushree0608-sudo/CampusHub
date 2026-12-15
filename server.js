@@ -63,10 +63,10 @@ app.use("/api/borrow", borrowRoutes);
 app.use("/api/notifications", notificationRoutes);
 
 // Frontend
-app.use(express.static(path.join(__dirname, "..")));
+app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
-    res.send("CampusHub Backend is Running! 🚀");
+    res.sendFile(path.join(__dirname, "index.html"));
 });
 
 // HTTP + Socket.IO
